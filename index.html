@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Welcome Mamma 🌷</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;overflow:hidden;
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;font-family:Georgia,serif;
+ background:linear-gradient(145deg,#ffe5f0,#f5b9d5,#e6a6cb);
+ color:#923c6b;
+}
+.card{
+ position:relative;z-index:2;
+ width:90%;max-width:460px;
+ padding:35px 22px;background:#ffffffb8;
+ border:2px solid white;border-radius:30px;
+ box-shadow:0 10px 40px #bd5d8c50;
+}
+.flower{font-size:75px;animation:sway 3s infinite}
+@keyframes sway{50%{transform:rotate(12deg) scale(1.1)}}
+h1{font-size:clamp(30px,8vw,42px);color:#a63875}
+p{line-height:1.9;font-size:17px}
+button{
+ border:0;border-radius:30px;padding:14px 24px;
+ background:#d05291;color:white;font-size:16px;
+ cursor:pointer;box-shadow:0 5px 15px #a84c7950;
+}
+button:hover{background:#a83e77}
+.petal{
+ position:fixed;top:-30px;pointer-events:none;
+ animation:fall linear infinite;
+}
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(500deg)}
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+ <div class="flower">🌷</div>
+ <h1>Welcome Mamma</h1>
+ <p>
+ A little garden,<br>
+ a thousand flowers,<br>
+ and countless reasons to smile. 💗
+ </p>
+ <p>Something beautiful is waiting for you.</p>
+ <button onclick="location.href='garden.html'">
+ Enter My Garden 🌸
+ </button>
+</div>
+
+<script>
+for(let i=0;i<35;i++){
+ let p=document.createElement("div");
+ p.className="petal";
+ p.innerText=["🌸","🌷","💕","✿"][i%4];
+ p.style.left=Math.random()*100+"%";
+ p.style.fontSize=(15+Math.random()*15)+"px";
+ p.style.animationDuration=(5+Math.random()*7)+"s";
+ p.style.animationDelay=Math.random()*7+"s";
+ document.body.appendChild(p);
+}
+</script>
+</body>
+</html>

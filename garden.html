@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flower Paradise 🌸</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;padding:25px 15px 40px;
+ text-align:center;font-family:Georgia,serif;
+ color:#873c67;
+ background:linear-gradient(160deg,#ffe5f0,#f4b8d5,#e9a9ce);
+}
+h1{font-size:clamp(28px,7vw,40px);color:#a63875}
+p{line-height:1.8}
+.garden{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:14px;max-width:570px;margin:25px auto;
+}
+.flower{
+ padding:20px 8px;min-height:140px;
+ background:#ffffffb8;border:1px solid white;
+ border-radius:23px;cursor:pointer;
+ box-shadow:0 5px 15px #b95c8950;
+ transition:.3s;
+}
+.flower:hover{transform:translateY(-7px) scale(1.04)}
+.emoji{display:block;font-size:52px;animation:bloom 2.5s infinite}
+@keyframes bloom{50%{transform:scale(1.15) rotate(8deg)}}
+.flower b{font-size:14px}
+#message{
+ background:#fff9;border-radius:20px;
+ max-width:440px;min-height:65px;
+ padding:17px;margin:20px auto;
+ line-height:1.7;font-size:17px;
+}
+button{
+ border:0;border-radius:25px;padding:13px 20px;
+ margin:7px;background:#cf5591;color:white;
+ font-size:15px;cursor:pointer;
+}
+.butterfly{
+ position:fixed;top:20%;left:5%;
+ font-size:30px;pointer-events:none;
+ animation:fly 8s infinite alternate ease-in-out;
+}
+@keyframes fly{to{transform:translate(75vw,35vh) rotate(20deg)}}
+</style>
+</head>
+<body>
+
+<h1>🌸 Flower Paradise 🌸</h1>
+<p>Welcome to your little flower world, Mamma!<br>
+Touch a flower to discover a sweet wish. 💗</p>
+
+<div class="butterfly">🦋</div>
+
+<div class="garden">
+ <div class="flower" onclick="show(0)">
+  <span class="emoji">🌹</span><b>Rose of Happiness</b>
+ </div>
+ <div class="flower" onclick="show(1)">
+  <span class="emoji">🌻</span><b>Sunflower of Joy</b>
+ </div>
+ <div class="flower" onclick="show(2)">
+  <span class="emoji">🌷</span><b>Tulip of Love</b>
+ </div>
+ <div class="flower" onclick="show(3)">
+  <span class="emoji">🌼</span><b>Daisy of Peace</b>
+ </div>
+ <div class="flower" onclick="show(4)">
+  <span class="emoji">🪷</span><b>Lotus of Hope</b>
+ </div>
+ <div class="flower" onclick="show(5)">
+  <span class="emoji">💐</span><b>Bouquet of Wishes</b>
+ </div>
+</div>
+
+<div id="message">
+🌸 Choose a flower to reveal its message.
+</div>
+
+<button onclick="location.href='index.html'">← Home</button>
+<button onclick="location.href='surprise.html'">Secret Surprise 💌</button>
+
+<script>
+const wishes=[
+"You deserve a garden full of happiness. 🌹",
+"May your days always be bright like sunshine. 🌻",
+"May beautiful moments bloom in your life. 🌷",
+"Wishing you peace and endless smiles. 🌼",
+"May you always have hope and beautiful beginnings. 🪷",
+"Sending you a bouquet of happiness and good wishes. 💐"
+];
+function show(i){
+ document.getElementById("message").innerText=wishes[i];
+}
+</script>
+</body>
+</html>
